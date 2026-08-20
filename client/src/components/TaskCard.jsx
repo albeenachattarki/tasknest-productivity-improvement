@@ -1,14 +1,23 @@
 import React from 'react';
 import { updateTaskStatus, deleteTaskFromApi } from '../services/api';
-import { Trash2, Check } from 'lucide-react';
+import { Trash2, Check, Star } from 'lucide-react';
 
 const TaskCard = ({ task, onTaskUpdated }) => {
   const handleToggle = async () => {
     try {
-      await updateTaskStatus(task.id, !task.completed);
+      await updateTaskStatus(task.id, { completed: !task.completed });
       onTaskUpdated();
     } catch (err) {
       console.error('Error updating task:', err);
+    }
+  };
+
+  const handleToggleImportant = async () => {
+    try {
+      await updateTaskStatus(task.id, { important: !task.important });
+      onTaskUpdated();
+    } catch (err) {
+      console.error('Error updating task importance:', err);
     }
   };
 
@@ -31,7 +40,15 @@ const TaskCard = ({ task, onTaskUpdated }) => {
           {task.completed && <Check size={16} strokeWidth={4} />}
         </div>
         <span className="task-text">{task.title}</span>
-        {/* TODO: support important tasks in future version */}
+        <button
+          type="button"
+          onClick={handleToggleImportant}
+          className={`importance-btn ${task.important ? 'active' : ''}`}
+          title={task.important ? 'Remove important status' : 'Mark task as important'}
+          aria-label={task.important ? 'Remove important status' : 'Mark task as important'}
+        >
+          <Star size={18} fill={task.important ? 'currentColor' : 'none'} />
+        </button>
       </div>
 
       <button onClick={handleDelete} className="action-btn" title="Delete Task">

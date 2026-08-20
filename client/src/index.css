@@ -396,3 +396,78 @@ body {
     font-size: 4rem;
   }
 }
+
+.score-eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+.score-progress-track {
+  width: min(100%, 360px);
+  height: 9px;
+  margin-top: 1rem;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.score-progress-value {
+  height: 100%;
+  background: #86efac;
+  border-radius: inherit;
+  transition: width 250ms ease;
+}
+.score-explanation {
+  max-width: 440px;
+  margin-top: 0.8rem;
+  line-height: 1.5;
+}
+.score-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+.importance-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border: 0;
+  color: #94a3b8;
+  background: transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+.importance-btn:hover,
+.importance-btn.active {
+  color: #f59e0b;
+  background: #fffbeb;
+}
+.important-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.important-toggle input {
+  accent-color: var(--primary);
+}
+.task-card-v2 .task-main {
+  flex: 1;
+}
+@media (max-width: 720px) {
+  .score-hero-card {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .score-hero-right {
+    align-items: flex-start;
+  }
+}
